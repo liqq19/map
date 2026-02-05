@@ -1,17 +1,15 @@
+// 应用入口文件 - 启动React应用
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import { RouterProvider } from 'react-router-dom';
+import 'antd/dist/reset.css'; // 引入Ant Design重置样式
+import './index.scss'; // 引入全局样式
+import router from '@/router'; // 引入路由配置
 
+// 获取根DOM节点并创建React根实例
 const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+// 渲染应用到根节点，使用路由提供者包装整个应用
+root.render(
+  <RouterProvider router={router} />
+);

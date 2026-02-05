@@ -1,0 +1,25 @@
+// 路由配置文件 - 定义应用的所有路由规则
+import { createBrowserRouter } from 'react-router-dom'
+import Layout from '@/pages/Layout'
+import Login from '@/pages/Login'
+
+// 创建浏览器路由器实例
+const router = createBrowserRouter([
+  {
+    path: '/', // 根路径
+    element: <Layout />, // 使用Layout作为父组件
+    children: [
+      {
+        index: true, // 默认子路由
+        element: <div>欢迎来到地图应用</div> // 首页简单欢迎信息
+      }
+    ]
+  },
+  {
+    path: '/login', // 登录页面路径
+    element: <Login /> // 登录组件
+  }
+])
+
+// 导出路由器实例供应用使用
+export default router
