@@ -2,6 +2,7 @@
 import { createBrowserRouter } from 'react-router-dom'
 import Layout from '@/pages/Layout'
 import Login from '@/pages/Login'
+import Register from '@/pages/Register'
 
 // 创建浏览器路由器实例
 const router = createBrowserRouter([
@@ -18,6 +19,10 @@ const router = createBrowserRouter([
   {
     path: '/login', // 登录页面路径
     element: <Login /> // 登录组件
+  },
+  {
+    path: '/register', // 注册页面路径
+    element: <Register /> // 注册组件
   }
 ])
 

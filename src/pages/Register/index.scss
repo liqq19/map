@@ -1,0 +1,17 @@
+// Register注册组件样式
+.register {
+  min-height: 100vh; // 最小高度为视口高度
+  display: flex;
+  justify-content: center; // 水平居中
+  align-items: center; // 垂直居中
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); // 渐变背景
+  padding: 20px; // 内边距
+
+  // 注册卡片样式
+  &-card {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); // 阴影效果
+    border-radius: 12px; // 圆角
+    backdrop-filter: blur(10px); // 背景模糊效果
+    border: 1px solid rgba(255, 255, 255, 0.2); // 边框
+  }
+}

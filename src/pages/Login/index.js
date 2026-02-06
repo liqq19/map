@@ -1,6 +1,7 @@
 // 导入Ant Design组件和图标
 import { Form, Input, Button, Card, Typography } from 'antd'
 import { UserOutlined, LockOutlined } from '@ant-design/icons'
+import { useNavigate } from 'react-router-dom'
 import './index.scss'
 
 // 解构Typography中的Title组件
@@ -8,9 +9,27 @@ const { Title } = Typography
 
 // Login登录组件 - 提供用户登录功能
 const Login = () => {
+  const navigate = useNavigate() // 路由导航钩子
+
+  // 密码校验规则：字母数字组合8-16位
+  const passwordRules = [
+    { required: true, message: '请输入密码!' },
+    { min: 8, max: 16, message: '密码长度为8-16位!' },
+    { 
+      pattern: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,16}$/, 
+      message: '密码必须包含字母和数字!' 
+    }
+  ]
+
   // 处理表单提交的函数
   const onFinish = (values) => {
     console.log('登录信息:', values) // 打印登录信息到控制台
+    // TODO: 这里可以调用登录接口
+  }
+
+  // 跳转到注册页面
+  const goToRegister = () => {
+    navigate('/register')
   }
 
   return (
@@ -28,21 +47,22 @@ const Login = () => {
           autoComplete="off" // 关闭自动完成
           size="large" // 大尺寸表单项
         >
-          {/* 用户名输入框 */}
+          {/* 账号输入框 */}
           <Form.Item
-            name="username"
-            rules={[{ required: true, message: '请输入用户名!' }]} // 必填验证规则
+            name="account"
+            rules={[{ required: true, message: '请输入账号!' }]} // 必填验证规则
           >
             <Input 
               prefix={<UserOutlined />} // 用户图标前缀
-              placeholder="请输入用户名" 
+              placeholder="请输入账号" 
             />
           </Form.Item>
 
           {/* 密码输入框 */}
           <Form.Item
             name="password"
-            rules={[{ required: true, message: '请输入密码!' }]} // 必填验证规则
+            rules={passwordRules} // 使用密码校验规则
+            validateTrigger={['onChange', 'onBlur']} // 失焦时校验
           >
             <Input.Password
               prefix={<LockOutlined />} // 锁定图标前缀
@@ -57,6 +77,24 @@ const Login = () => {
             </Button>
           </Form.Item>
         </Form>
+        
+        {/* 右下角注册提示 */}
+        <div style={{ textAlign: 'right', marginTop: '16px' }}>
+          <span style={{ fontSize: '12px', color: '#666' }}>
+            若无账号，请
+          </span>
+          <Button 
+            type="link" 
+            onClick={goToRegister}
+            style={{ 
+              fontSize: '12px', 
+              padding: '0 4px',
+              height: 'auto'
+            }}
+          >
+            注册
+          </Button>
+        </div>
       </Card>
     </div>
   )
