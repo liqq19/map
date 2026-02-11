@@ -2,7 +2,8 @@
 import { Form, Input, Button, Card, Typography, message } from 'antd'
 import { UserOutlined, LockOutlined } from '@ant-design/icons'
 import { useNavigate } from 'react-router-dom'
-import { mockLogin, tokenUtils, userUtils } from '@/utils'
+import { useDispatch, useSelector } from 'react-redux'
+import { loginAsync, clearError } from '@/store/userSlice'
 import './index.scss'
 
 // 解构Typography中的Title组件
@@ -11,6 +12,10 @@ const { Title } = Typography
 // Login登录组件 - 提供用户登录功能
 const Login = () => {
   const navigate = useNavigate() // 路由导航钩子
+  const dispatch = useDispatch() // Redux dispatch钩子
+  
+  // 从Redux store获取用户状态
+  const { loading, error } = useSelector((state) => state.user)
 
   // 密码校验规则：字母数字组合8-16位
   const passwordRules = [
@@ -22,31 +27,30 @@ const Login = () => {
     }
   ]
 
-  // 处理表单提交的函数
+  // 处理表单提交的函数 - 使用Redux管理登录
   const onFinish = async (values) => {
     console.log('提交登录表单:', values) // 打印登录信息到控制台
     
+    // 清除之前的错误
+    dispatch(clearError())
+    
     try {
-      // 使用mock登录接口
-      const response = await mockLogin(values.account, values.password)
+      // 发送异步登录action，传递表单数据
+      const result = await dispatch(loginAsync({ 
+        account: values.account, 
+        password: values.password 
+      })).unwrap()
       
       // 登录成功处理
-      const { userInfo, token } = response.data
-      
-      // 保存token和用户信息到本地存储
-      tokenUtils.setToken(token)
-      userUtils.setUserInfo(userInfo)
-      
-      // 显示成功消息
       message.success('登录成功!')
       
       // 跳转到首页
       navigate('/')
       
     } catch (error) {
-      // 登录失败处理
+      // 登录失败处理 - Redux已经处理了错误状态
       console.error('登录失败:', error)
-      message.error(error.message || '登录失败，请重试')
+      message.error(error || '登录失败，请重试')
     }
   }
 
@@ -95,7 +99,7 @@ const Login = () => {
 
           {/* 登录按钮 */}
           <Form.Item>
-            <Button type="primary" htmlType="submit" block>
+            <Button type="primary" htmlType="submit" loading={loading} block>
               登录
             </Button>
           </Form.Item>
