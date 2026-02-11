@@ -1,7 +1,8 @@
 // 导入Ant Design组件和图标
-import { Form, Input, Button, Card, Typography } from 'antd'
+import { Form, Input, Button, Card, Typography, message } from 'antd'
 import { UserOutlined, LockOutlined } from '@ant-design/icons'
 import { useNavigate } from 'react-router-dom'
+import { mockRegister } from '@/utils'
 import './index.scss'
 
 // 解构Typography中的Title组件
@@ -22,9 +23,24 @@ const Register = () => {
   ]
 
   // 处理表单提交的函数
-  const onFinish = (values) => {
-    console.log('注册信息:', values) // 打印注册信息到控制台
-    // TODO: 这里可以调用注册接口
+  const onFinish = async (values) => {
+    console.log('提交注册表单:', values) // 打印注册信息到控制台
+    
+    try {
+      // 使用mock注册接口
+      const response = await mockRegister(values.account, values.password)
+      
+      // 注册成功处理
+      message.success('注册成功! 请使用新账号登录')
+      
+      // 跳转到登录页面
+      navigate('/login')
+      
+    } catch (error) {
+      // 注册失败处理
+      console.error('注册失败:', error)
+      message.error(error.message || '注册失败，请重试')
+    }
   }
 
   // 跳转到登录页面

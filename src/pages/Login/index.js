@@ -1,7 +1,8 @@
 // 导入Ant Design组件和图标
-import { Form, Input, Button, Card, Typography } from 'antd'
+import { Form, Input, Button, Card, Typography, message } from 'antd'
 import { UserOutlined, LockOutlined } from '@ant-design/icons'
 import { useNavigate } from 'react-router-dom'
+import { mockLogin, tokenUtils, userUtils } from '@/utils'
 import './index.scss'
 
 // 解构Typography中的Title组件
@@ -22,9 +23,31 @@ const Login = () => {
   ]
 
   // 处理表单提交的函数
-  const onFinish = (values) => {
-    console.log('登录信息:', values) // 打印登录信息到控制台
-    // TODO: 这里可以调用登录接口
+  const onFinish = async (values) => {
+    console.log('提交登录表单:', values) // 打印登录信息到控制台
+    
+    try {
+      // 使用mock登录接口
+      const response = await mockLogin(values.account, values.password)
+      
+      // 登录成功处理
+      const { userInfo, token } = response.data
+      
+      // 保存token和用户信息到本地存储
+      tokenUtils.setToken(token)
+      userUtils.setUserInfo(userInfo)
+      
+      // 显示成功消息
+      message.success('登录成功!')
+      
+      // 跳转到首页
+      navigate('/')
+      
+    } catch (error) {
+      // 登录失败处理
+      console.error('登录失败:', error)
+      message.error(error.message || '登录失败，请重试')
+    }
   }
 
   // 跳转到注册页面
