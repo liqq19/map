@@ -1,6 +1,6 @@
 // 用户相关的Redux slice - 管理用户状态和token
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
-import { mockLogin } from '@/utils'
+import { mockLogin, getToken, setToken, removeToken } from '@/utils'
 
 // 异步登录action - 获取token
 export const loginAsync = createAsyncThunk(
@@ -21,21 +21,17 @@ export const loginAsync = createAsyncThunk(
 const userSlice = createSlice({
   name: 'user',
   initialState: {
-    token: localStorage.getItem('token') || '', // 从本地存储获取token
+    token: getToken() || '', // 使用token工具函数获取token
     userInfo: null, // 用户信息
     loading: false, // 登录加载状态
     error: null // 错误信息
   },
   reducers: {
-    // 同步修改token
-    setToken: (state, action) => {
+    // 同步修改token状态
+    setTokenState: (state, action) => {
       state.token = action.payload
-      // 同时存储到本地存储
-      if (action.payload) {
-        localStorage.setItem('token', action.payload)
-      } else {
-        localStorage.removeItem('token')
-      }
+      // 使用token工具函数存储到本地存储
+      setToken(action.payload)
     },
     // 同步修改用户信息
     setUserInfo: (state, action) => {
@@ -46,8 +42,8 @@ const userSlice = createSlice({
       state.token = ''
       state.userInfo = null
       state.error = null
-      // 清除本地存储
-      localStorage.removeItem('token')
+      // 使用token工具函数清除本地存储
+      removeToken()
     },
     // 清除错误信息
     clearError: (state) => {
@@ -66,8 +62,8 @@ const userSlice = createSlice({
         state.loading = false
         state.token = action.payload.token
         state.userInfo = action.payload.userInfo
-        // 存储token到本地存储
-        localStorage.setItem('token', action.payload.token)
+        // 使用token工具函数存储到本地存储
+        setToken(action.payload.token)
       })
       // 登录失败
       .addCase(loginAsync.rejected, (state, action) => {
@@ -78,7 +74,7 @@ const userSlice = createSlice({
 })
 
 // 导出action creators
-export const { setToken, setUserInfo, clearUser, clearError } = userSlice.actions
+export const { setTokenState, setUserInfo, clearUser, clearError } = userSlice.actions
 
 // 导出reducer
 export default userSlice.reducer

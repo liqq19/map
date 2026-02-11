@@ -6,3 +6,6 @@ export { default as request } from './request'
 
 // 导入mock数据模块
 export { mockLogin, mockRegister, getAllMockUsers } from './mock'
+
+// 导入token工具函数
+export { setToken, getToken, removeToken, hasToken } from './token'
