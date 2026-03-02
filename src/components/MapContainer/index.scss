@@ -1,0 +1,260 @@
+// 高德地图容器样式
+.map-container {
+  width: 100%;
+  height: 100%;
+  position: relative; // 控件定位基准
+  cursor: grab; // 鼠标默认手掌样式
+
+  &:active {
+    cursor: grabbing; // 拖拽时抓取样式
+  }
+
+  // 地图控件通用样式
+  .map-control {
+    position: absolute;
+    z-index: 100; // 浮于地图之上
+    display: flex;
+    gap: 4px;
+
+    // 左上角：地图类型切换
+    &-left {
+      top: 12px;
+      left: 12px;
+    }
+
+    // 右上角：缩放按钮
+    &-right {
+      top: 12px;
+      right: 12px;
+      flex-direction: column; // 垂直排列
+    }
+  }
+
+  // 控件按钮样式
+  .map-btn {
+    padding: 6px 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    background: #fff;
+    color: #333;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s;
+    user-select: none; // 禁止选中文字
+
+    &:hover {
+      border-color: #1677ff;
+      color: #1677ff;
+    }
+
+    // 激活状态（当前选中的地图类型）
+    &.active {
+      background: #1677ff;
+      color: #fff;
+      border-color: #1677ff;
+    }
+
+    // 缩放按钮特殊样式
+    &.zoom-btn {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      font-size: 18px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}
+
+// 高德地图Marker容器：当内部卡片被hover时，提升容器z-index使卡片置顶
+.amap-markers .amap-marker {
+  &:hover {
+    z-index: 200 !important; // 鼠标所在卡片的Marker容器置顶
+  }
+}
+
+// 地图房源卡片标记样式（挂载在地图覆盖物DOM上，需用全局选择器）
+.map-house-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px 12px;
+  width: 200px; // 固定宽度，不随内容缩放
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border-left: 3px solid #1677ff; // 左侧蓝色装饰线
+  cursor: pointer;
+  position: relative; // 箭头定位基准
+  transition: transform 0.2s, box-shadow 0.2s; // hover过渡动画
+  pointer-events: auto; // 确保可交互
+
+  // hover聚焦效果
+  &:hover {
+    transform: scale(1.06); // 轻微放大
+    box-shadow: 0 6px 20px rgba(22, 119, 255, 0.3); // 蓝色阴影加深
+    border-left-color: #ff6600; // 装饰线变橙色
+    z-index: 200 !important; // 悬停时层级提高，不被遮挡
+  }
+
+  // 房源标题
+  .map-house-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; // 超长标题省略号
+  }
+
+  // 房源价格（与点赞按钮同行）
+  .map-house-price {
+    display: flex; // flex布局，价格和点赞按钮同行
+    align-items: center;
+    justify-content: space-between; // 价格左侧，点赞右侧
+    font-size: 16px;
+    font-weight: 700;
+    color: #ff6600; // 橙色醒目价格
+    margin-bottom: 4px;
+
+    .map-house-unit {
+      font-size: 12px;
+      font-weight: 400;
+      color: #999;
+    }
+
+    // 爱心点赞按钮（与价格同行，推到最右侧）
+    .map-house-like {
+      font-size: 16px;
+      font-weight: 400; // 不继承价格粗体
+      color: #ccc; // 未点赞灰色
+      cursor: pointer;
+      transition: color 0.2s, transform 0.2s;
+      line-height: 1;
+      flex-shrink: 0; // 不被压缩
+      margin-left: auto; // 确保推到最右侧
+
+      &:hover {
+        transform: scale(1.3); // hover放大
+      }
+
+      &:active {
+        transform: scale(1.5); // 点击时更大反馈
+      }
+
+      // 已点赞状态：红色
+      &.liked {
+        color: #ff4d4f;
+      }
+    }
+  }
+
+  // 房源信息（面积·户型·区域）
+  .map-house-info {
+    font-size: 12px;
+    color: #666;
+    white-space: nowrap;
+  }
+
+  // 下方三角箭头，指向具体地点
+  .map-house-arrow {
+    position: absolute;
+    bottom: -8px; // 箭头位于卡片下方
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid #fff; // 白色三角与卡片背景一致
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.1)); // 箭头阴影
+  }
+
+  // 爆火房源浮动爱心容器
+  .map-house-hearts {
+    position: absolute;
+    top: -60px; // 在卡片上方浮动
+    left: 0;
+    width: 100%;
+    height: 60px;
+    pointer-events: none; // 不拦截鼠标事件
+    overflow: visible;
+  }
+
+  // 单个浮动爱心
+  .float-heart {
+    position: absolute;
+    bottom: 0;
+    font-size: 14px;
+    color: #ff4d4f;
+    opacity: 0;
+    animation: floatingHeart 6s infinite ease-in-out;
+
+    // 每颗爱心不同延迟和水平位置，错开动画
+    &:nth-child(1) { left: 10%; animation-delay: 0s; }
+    &:nth-child(2) { left: 40%; animation-delay: 1.5s; font-size: 12px; }
+    &:nth-child(3) { left: 70%; animation-delay: 3s; font-size: 16px; }
+    &:nth-child(4) { left: 55%; animation-delay: 4.5s; font-size: 10px; }
+  }
+
+  // 🔥热门标签
+  .map-house-hot-tag {
+    position: absolute;
+    top: -10px;
+    right: -8px;
+    background: linear-gradient(135deg, #ff4d4f, #ff7a45); // 红橙渐变
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 8px;
+    white-space: nowrap;
+    z-index: 5;
+    box-shadow: 0 2px 6px rgba(255, 77, 79, 0.4);
+    animation: hotPulse 2s infinite; // 脉冲闪烁
+  }
+
+  // 爆火卡片特殊边框
+  &.map-house-hot {
+    border-left-color: #ff4d4f; // 红色装饰线
+    box-shadow: 0 2px 12px rgba(255, 77, 79, 0.25); // 红色光晕
+  }
+}
+
+// 浮动爱心关键帧动画：从底部上浮，左右摆动，透明度渐变
+@keyframes floatingHeart {
+  0% {
+    opacity: 0;
+    transform: translateY(0) translateX(0) scale(0.5);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(-10px) translateX(5px) scale(1);
+  }
+  30% {
+    transform: translateY(-25px) translateX(-8px) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(-40px) translateX(6px) scale(0.9);
+  }
+  70% {
+    opacity: 0.4;
+    transform: translateY(-52px) translateX(-4px) scale(0.7);
+  }
+  85% {
+    opacity: 0;
+    transform: translateY(-60px) translateX(3px) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) translateX(0) scale(0.5);
+  }
+}
+
+// 🔥热门标签脉冲动画
+@keyframes hotPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}

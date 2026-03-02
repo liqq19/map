@@ -2,6 +2,13 @@
 
 # dependencies
 /node_modules
+/server/node_modules
+
+# database
+/server/data.db
+
+# deploy artifacts
+/deploy/house.zip
 /.pnp
 .pnp.js
 

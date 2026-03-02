@@ -1,0 +1,114 @@
+// 个人中心页面样式
+.profile {
+  height: 100%;
+  padding: 24px;
+  position: relative;
+  
+  .profile-card {
+    height: 100%;
+  }
+
+  .profile-avatar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 0;
+    
+    h2 {
+      margin-top: 16px;
+      font-size: 20px;
+      color: #333;
+    }
+  }
+
+  // 收藏房源区域
+  .profile-favorites {
+    margin-top: 24px;
+
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+    }
+
+    // 收藏列表容器：横向排列，可滚动
+    .favorites-list {
+      display: flex;
+      flex-wrap: wrap; // 换行排列
+      gap: 16px;
+    }
+
+    // 单张收藏卡片
+    .favorite-card {
+      width: 220px;
+      background: #fff;
+      border: 1px solid #f0f0f0;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+
+      &:hover {
+        transform: translateY(-4px); // hover上浮
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      }
+
+      // 房源图片
+      &-img {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        display: block;
+      }
+
+      // 卡片信息区域
+      &-info {
+        padding: 10px 12px;
+      }
+
+      // 房源标题
+      &-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #333;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis; // 超长标题省略
+        margin-bottom: 4px;
+      }
+
+      // 房源价格
+      &-price {
+        font-size: 16px;
+        font-weight: 700;
+        color: #ff6600; // 橙色醒目
+
+        span {
+          font-size: 12px;
+          font-weight: 400;
+          color: #999;
+        }
+      }
+
+      // 房源元信息（面积·户型·区域）
+      &-meta {
+        font-size: 12px;
+        color: #999;
+        margin-top: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+
+  // 右下角返回地图按钮
+  .profile-back-btn {
+    position: absolute;
+    right: 40px;
+    bottom: 40px;
+  }
+}

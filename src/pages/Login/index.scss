@@ -1,15 +1,69 @@
+// 登录页：左右分栏布局
 .login {
   min-height: 100vh;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 20px;
+  background: #fff; // 白色背景
 
-  &-card {
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-    border-radius: 12px;
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+  // 左侧悬浮房源图片轮播区域
+  &-carousel {
+    flex: 1;
+    overflow: hidden; // 隐藏滚动条
+    cursor: grab; // 可拖动光标
+    display: flex;
+    align-items: center;
+    // 丰富的渐变背景：蓝紫色调，与房产主题呼应
+    background: linear-gradient(135deg, #e8f0fe 0%, #d4e4fc 30%, #e0d8f0 70%, #f0e6f6 100%);
+
+    &:active {
+      cursor: grabbing; // 拖动中光标
+    }
+
+    // 轮播轨道：横向排列图片
+    &-track {
+      display: flex;
+      gap: 16px;
+      padding: 24px 16px;
+      width: max-content; // 撑开轨道宽度
+    }
+
+    // 单张轮播图片卡片
+    &-item {
+      flex-shrink: 0;
+      width: 280px;
+      height: 360px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); // 悬浮阴影
+      transition: transform 0.3s;
+
+      &:hover {
+        transform: scale(1.03); // hover放大
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; // 裁切填满
+        user-select: none; // 禁止选中
+        pointer-events: none; // 禁止拖拽图片
+      }
+    }
+  }
+
+  // 右侧表单区域（无Card，无分割线）
+  &-form-wrapper {
+    width: 440px;
+    min-width: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 48px 40px;
+    background: #fff;
+  }
+
+  // 返回地图按钮
+  &-back-btn {
+    margin-top: 32px;
   }
 }

@@ -8,12 +8,6 @@ import './index.scss'; // 引入全局样式
 import router from '@/router'; // 引入路由配置
 import store from '@/store'; // 引入Redux store
 
-// 导入mock数据
-import { getAllMockUsers } from '@/utils'
-
-// 在应用启动时输出用户信息到控制台
-getAllMockUsers()
-
 // 获取根DOM节点并创建React根实例
 const root = ReactDOM.createRoot(document.getElementById('root'));
 

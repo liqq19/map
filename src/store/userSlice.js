@@ -1,17 +1,35 @@
 // 用户相关的Redux slice - 管理用户状态和token
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
-import { mockLogin, getToken, setToken, removeToken } from '@/utils'
+import { getToken, setToken, removeToken } from '@/utils'
+import { loginAPI, getUserInfoAPI } from '@/apis/user'
 
 // 异步登录action - 获取token
 export const loginAsync = createAsyncThunk(
   'user/loginAsync',
   async ({ account, password }, { rejectWithValue }) => {
     try {
-      // 发送登录请求
-      const response = await mockLogin(account, password)
+      // 发送登录请求（真实API）
+      const response = await loginAPI(account, password)
       return response.data // 返回 { userInfo, token }
     } catch (error) {
-      // 返回错误信息
+      // 返回后端错误信息（优先使用后端返回的message）
+      const msg = error.response?.data?.message || error.message
+      return rejectWithValue(msg)
+    }
+  }
+)
+
+// 异步获取用户信息action - 根据token获取用户信息
+export const fetchUserInfoAsync = createAsyncThunk(
+  'user/fetchUserInfo',
+  async (_, { getState, rejectWithValue }) => {
+    try {
+      // 根据token获取用户信息（真实API，token由请求拦截器自动注入）
+      const response = await getUserInfoAPI()
+      return response.data // 返回 { id, account, favoriteHouseIds }
+    } catch (error) {
+      // token无效时清除本地存储
+      removeToken()
       return rejectWithValue(error.message)
     }
   }
@@ -69,6 +87,15 @@ const userSlice = createSlice({
       .addCase(loginAsync.rejected, (state, action) => {
         state.loading = false
         state.error = action.payload
+      })
+      // 获取用户信息成功
+      .addCase(fetchUserInfoAsync.fulfilled, (state, action) => {
+        state.userInfo = action.payload
+      })
+      // 获取用户信息失败（token无效）
+      .addCase(fetchUserInfoAsync.rejected, (state) => {
+        state.token = ''
+        state.userInfo = null
       })
   }
 })
