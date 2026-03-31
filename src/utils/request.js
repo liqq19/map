@@ -4,7 +4,7 @@ import { getToken, removeToken } from './token'
 
 // 创建axios实例
 const request = axios.create({
-  baseURL: 'http://localhost:3001', // 后端API基地址（部署时由Nginx反向代理，本地开发时改为http://localhost:3001）
+  baseURL: '/api', // 后端API基地址（Nginx反向代理到后端服务）
   timeout: 10000, // 超时时间：10秒
   headers: {
     'Content-Type': 'application/json',
